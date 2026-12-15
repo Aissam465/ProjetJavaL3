@@ -21,5 +21,5 @@ public class DeuxRepas implements RegleAmitie {
     public void reinitialiser() {
         nbRepas = 0;
     }
-
+ 
 }

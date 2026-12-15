@@ -14,5 +14,5 @@ public class UnRepas implements RegleAmitie {
     public void reinitialiser() {
         // Pas besoin car l'ecureuil n'a pas de compteur de repas
     }
-
+ 
 }
