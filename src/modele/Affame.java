@@ -18,7 +18,7 @@ public class Affame implements EtatFaim {
         
         for (Case caseVoisine : casesVoisines){
             Objet objetCase = caseVoisine.getObjet();
-            if (casesVoisine.estLibre()){
+            if (caseVoisine.estLibre()){
                 casesVides.add(caseVoisine);
             }
             if (objetCase instanceof Nourriture){
@@ -27,21 +27,13 @@ public class Affame implements EtatFaim {
                     caseChampi = caseVoisine;
                 }
                 if (nourriture.getType() == animal.getAlimentFavori()){
-                    boolean proche = carte.estProchePersonnage(caseVoisine);
-                    caseVoisine.retirerObjet();
-                    carte.deplacer(animal, caseVoisine);
-                    animal.manger(nourriture, proche);
+                    allerManger(animal, carte, caseVoisine);
                     return;
                 }
             }
         }
         if (caseChampi != null){
-            Objet objetCase = caseChampi.getObjet();
-            Nourriture nourriture = (Nourriture) objetCase;
-            boolean proche = carte.estProchePersonnage(caseChampi);
-            caseChampi.retirerObjet();
-            carte.deplacer(animal, caseChampi);
-            animal.manger(nourriture, proche);
+            allerManger(animal, carte, caseChampi);
             return;
         }
         if (!casesVides.isEmpty()) {
@@ -50,8 +42,15 @@ public class Affame implements EtatFaim {
             Case caseAleatoire = casesVides.get(indice);
             carte.deplacer(animal, caseAleatoire);
         }
+    }
 
-        
+    private void allerManger(Animal animal, Carte carte, Case destination) {
+        Objet objetCase = destination.getObjet();
+        Nourriture nourriture = (Nourriture) objetCase;
+        boolean proche = carte.estProchePersonnage(destination);
+        destination.retirerObjet();
+        carte.deplacer(animal, destination);
+        animal.manger(nourriture, proche);
     }
 
 }
