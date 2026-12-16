@@ -43,4 +43,12 @@ public abstract class Animal {
         return alimentFavori;
     }
 
+    public boolean estAmi() {
+        return ami;
+    }
+
+    public EtatFaim getEtat() {
+        return etat;
+    }
+
 }
