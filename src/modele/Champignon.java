@@ -1,0 +1,8 @@
+package modele;
+
+public class Champignon extends Nourriture {
+
+    public Champignon() {
+        super("Champignon", TypeAliment.CHAMPIGNON);
+    }
+}
