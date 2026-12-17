@@ -1,0 +1,119 @@
+UC1 – Démarrer une partie
+
+Scénario de base :
+1. Le jeu affiche le menu principal.
+2. Le joueur choisit de démarrer une partie.
+3. Le jeu demande de choisir la carte ou de la créer.
+4. Le joueur effectue son choix.
+5. Le jeu affiche la carte.
+6. Le jeu propose plusieurs actions.
+
+Extensions :
+- 3a. La carte choisi n'est pas accessible.
+1. Le jeu affiche un message erreur.
+2. Retour au point 3 du scénario de base.
+
+
+UC2 – Se déplacer
+
+Scénario de base :
+1. Le joueur choisit l'action " Se déplacer ".
+2. Le jeu affiche les directions possibles.
+3. Le joueur sélectionne une direction.
+4. Le jeu vérifie que la case de destination est accessible.
+5. Le personnage se déplace vers la case sélectionnée.
+6. Le jeu propose plusieurs actions.
+
+Extensions :
+- 4a. La case de destination n'est pas accessible.
+1. Le jeu affiche un message indiquant que le déplacement est impossible.
+2. Retour au point 3 du scénario de base.
+
+
+UC3 – Ramasser un objet
+
+Scénario de base :
+1. Le joueur choisit l'action « Ramasser ».
+2. Le jeu identifie les objets accessibles au personnage.
+3. Le jeu affiche les objets disponibles.
+4. Le joueur sélectionne un objet.
+5. Le jeu retire l'objet de la carte.
+6. Le jeu ajoute l'objet à l'inventaire du personnage.
+7. Le jeu propose plusieurs actions
+
+Extensions :
+- 2a. Aucun objet n'est accessible.
+1. Le jeu affiche un message indiquant qu'aucun objet ne peut être ramassé.
+2. Retour au point 6 du scénario de base de UC1.
+- 4a. Le joueur sélectionne un objet invalide.
+1. Le jeu affiche un message d'erreur.
+2. Retour au point 3 du scénario de base.
+
+
+UC4 – Déposer un objet ou un animal ou de la nourriture
+
+Scénario de base :
+1. Le joueur choisit l'action « Déposer ».
+2. Le jeu affiche les éléments transportés par le personnage.
+3. Le joueur sélectionne l'élément à déposer.
+4. Le jeu demande une direction.
+5. Le joueur sélectionne une direction.
+6. Le jeu vérifie que la case de destination permet le dépôt.
+7. Le jeu retire l'élément de l'inventaire et le lace sur la carte.
+8. Le jeu propose plusieurs actions
+
+Extensions :
+
+- 2a. L'inventaire est vide.
+1. Le jeu affiche un message indiquant qu'aucun élément ne peut être déposé.
+2. Retour au point 6 du scénario de base de UC1 .
+- 6a. La case de destination ne permet pas le dépôt.
+1. Le jeu refuse le dépôt.
+2. Retour au point 4 du scénario de base.
+
+
+UC5 – Se battre
+
+Scénario de base :
+1. Le joueur choisit l'action « Se battre ».
+2. Le jeu identifie les animaux pouvant être attaqués.
+3. Le jeu affiche les animaux disponibles.
+4. Le joueur sélectionne un animal.
+5. Le personnage donne un coup à l'animal.
+6. Le jeu met à jour l'état de l'animal.
+7. Le jeu propose plusieurs actions
+Extensions :
+
+- 2a. Aucun animal ne peut être attaqué.
+1. Le jeu affiche un message indiquant qu'aucun animal n'est à proximité.
+2. Retour au point 6 du scénario de base de UC1.
+
+
+UC7 – Faire évoluer le comportement des animaux
+
+
+Scénario de base :
+1. Le jeu détermine le comportement correspondant à son état.
+2. L'animal effectue son déplacement.
+3. Le jeu met à jour l'état de l'animal si nécessaire.
+Extensions :
+
+- 1a. L'animal est affamé.
+1. Le jeu recherche les aliments présents dans les cases adjacentes, en respectant les priorités propres à son espèce.
+2. Si une nourriture adaptée est trouvée, l'animal se déplace vers elle et la mange.
+3. L'animal devient rassasié.
+4. Retour au point 3 du scénario de base.
+- 1a.1. Aucune nourriture n'est trouvée à proximité.
+1. L'animal se déplace aléatoirement vers une case adjacente.
+2. Retour au point 3 du scénario de base.
+- 1b. L'animal est rassasié.
+1. Le jeu vérifie le nombre de tours écoulés depuis son dernier repas.
+2. Si la durée de satiété est atteinte, l'animal redevient affamé.
+3. Sinon, l'animal se déplace vers une case vide la plus proche.
+4. Retour au point 3 du scénario de base.
+- 1c. L'animal est affamé et mange sur une case adjacente au personnage.
+1. Si l'animal est un écureuil, il devient immédiatement ami.
+2. Si l'animal est un singe, le jeu comptabilise cette nourriture à proximité. Après deux nourritures consécutives dans ces conditions, le singe devient ami.
+3. Retour au point 3 du scénario de base.
+
+
