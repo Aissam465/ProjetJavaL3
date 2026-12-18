@@ -65,6 +65,10 @@ public class Case {
         return objet == null && animal == null && personnage == null && (decor == null || decor.estFranchissable());
     }
 
+    public boolean estAccessible() {
+        return animal == null && personnage == null && (decor == null || decor.estFranchissable());
+    }
+
     public void vider() {
         decor = new vide();
         objet = null;

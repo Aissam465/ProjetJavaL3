@@ -20,18 +20,20 @@ public class Affame implements EtatFaim {
         Case caseChampi = null;
         
         for (Case caseVoisine : casesVoisines){
-            Objet objetCase = caseVoisine.getObjet();
-            if (caseVoisine.estLibre()){
-                casesVides.add(caseVoisine);
-            }
-            if (objetCase instanceof Nourriture){
-                Nourriture nourriture = (Nourriture) objetCase;
-                if (nourriture.getType() == TypeAliment.CHAMPIGNON){
-                    caseChampi = caseVoisine;
+            if (caseVoisine.estAccessible()){
+                Objet objetCase = caseVoisine.getObjet();
+                if (caseVoisine.estLibre()){
+                    casesVides.add(caseVoisine);
                 }
-                if (nourriture.getType() == animal.getAlimentFavori()){
-                    allerManger(animal, carte, caseVoisine);
-                    return;
+                if (objetCase instanceof Nourriture){
+                    Nourriture nourriture = (Nourriture) objetCase;
+                    if (nourriture.getType() == TypeAliment.CHAMPIGNON){
+                        caseChampi = caseVoisine;
+                    }
+                    if (nourriture.getType() == animal.getAlimentFavori()){
+                        allerManger(animal, carte, caseVoisine);
+                        return;
+                    }
                 }
             }
         }

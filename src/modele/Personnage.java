@@ -102,6 +102,10 @@ public class Personnage
     // Deposer un objet de l'inventaire sur une case
     public boolean deposer(Objet objet, Case c)
     {
+        if (!c.estLibre())
+        {
+            return false;
+        }
         if (objet == null || c == null)
         {
             return false;
