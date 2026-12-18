@@ -4,13 +4,10 @@ import modele.Carte;
 import modele.Case;
 import modele.InitialiseurCarte;
 import modele.Nourriture;
-import modele.Objet;
 import modele.Personnage;
 import vue.Ihm;
 
 import java.io.IOException;
-import java.util.List;
-
 public class Controleur {
 
     private final InitialiseurCarte initialiseur;
