@@ -51,4 +51,12 @@ public abstract class Animal {
         return etat;
     }
 
+    public abstract char getSymbole();
+
+    public String getCouleur() {
+        return ami ?  "\u001B[35m" : etat.getCouleur(); //violet si ami
+    }
+
+    public String getCouleurfond() { return "\u001B[43m"; } //jaune
+
 }

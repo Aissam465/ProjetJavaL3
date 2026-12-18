@@ -7,10 +7,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+
 public class InitialiseurCarte {
 
     private FabriqueTheme fabrique;
     private Map<String, FabriqueTheme> fabriques;
+   
+    
 
 
     public InitialiseurCarte(Map<String, FabriqueTheme> fabriques) {
@@ -34,7 +37,6 @@ public class InitialiseurCarte {
                 remplir(carte.getCase(l, c), symbole);
             }
         }
-        
         Case depart = carte.getCase(17, 50);
         depart.vider();
         remplir(depart, '@');
@@ -80,11 +82,14 @@ public class InitialiseurCarte {
         else if (symbole == fabrique.getSymboleChampigon()) {
             cas.setObjet(fabrique.creerChampignon());
         }
-        else if (symbole == fabrique.getSymboleAliment()) {
+        else if (symbole == fabrique.getSymboleAnimal()) {
             cas.setAnimal(fabrique.creerAnimal());
         }
         else if (symbole == '@') {
-            cas.setPersonnage(new Personnage());
+            new Personnage(cas);
+        }
+        else if (symbole == ' ') {
+            cas.setDecor(new vide());
         }
     }
 }

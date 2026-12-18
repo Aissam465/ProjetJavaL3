@@ -23,9 +23,9 @@ public class FabriqueJungle implements FabriqueTheme {
     }
 
 
-    char getSymboleGrandObstacle(){return 'A';}
-    char getSymbolePetitObstacle(){return 'R';}
-    char getSymboleChampigon(){return 'C';}
-    char getSymboleAliment(){return 'B';}
-    char getSymboleAnimal(){return 'S';}
+    public char getSymboleGrandObstacle(){return 'A';}
+    public char getSymbolePetitObstacle(){return 'R';}
+    public char getSymboleChampigon(){return 'C';}
+    public char getSymboleAliment(){return 'B';}
+    public char getSymboleAnimal(){return 'S';}
 }

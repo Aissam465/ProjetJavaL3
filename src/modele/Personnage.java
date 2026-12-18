@@ -1,5 +1,7 @@
 package modele;
 
+
+
 public class Personnage
 {
     private Case position;
@@ -36,17 +38,17 @@ public class Personnage
     }
 
     // Deplacer le personnage vers une case
-    public void seDeplacer(Case vers)
+    public boolean seDeplacer(Case vers)
     {
         if (vers == null)
         {
-            return;
+            return false;
         }
 
         // On ne peut pas aller sur une case avec un animal
         if (vers.getAnimal() != null)
         {
-            return;
+            return false;
         }
 
         // Si il y a un decor, on verifie qu'on peut passer
@@ -54,7 +56,7 @@ public class Personnage
         {
             if (vers.getDecor().estFranchissable() == false)
             {
-                return;
+                return false;
             }
         }
 
@@ -67,114 +69,132 @@ public class Personnage
         // On met le personnage sur la nouvelle case
         this.position = vers;
         vers.setPersonnage(this);
+        return true;
     }
 
     // Ramasser l'objet present sur une case
-    public void ramasser(Case c)
+    public boolean ramasser(Case c)
     {
         if (c == null)
         {
-            return;
+            return false;
+        }
+
+        // un animal ami peut etre pris dans les bras
+        Animal animal = c.getAnimal();
+        if (animal != null && animal.estAmi() && animalPorte == null)
+        {
+            animalPorte = animal;
+            c.setAnimal(null);
+            return true;
         }
 
         Objet objet = c.getObjet();
-        if (objet != null)
+        if (objet == null)
         {
-            inventaire.ajouter(objet);
-            c.setObjet(null);
+            return false;
         }
+        inventaire.ajouter(objet);
+        c.setObjet(null);
+        return true;
     }
 
     // Deposer un objet de l'inventaire sur une case
-    public void deposer(Objet objet, Case c)
+    public boolean deposer(Objet objet, Case c)
     {
         if (objet == null || c == null)
         {
-            return;
+            return false;
         }
 
         // On verifie que le joueur possede bien l'objet
         if (inventaire.contient(objet) == false)
         {
-            return;
+            return false;
         }
 
         // On verifie qu'il n'y a pas deja un objet
         if (c.getObjet() != null)
         {
-            return;
+            return  false;
         }
 
         // Si il y a un decor bloquant, on ne pose rien
-        if (c.getDecor() != null)
+        if (c.getDecor() != null || c.getAnimal() != null || c.getPersonnage() != null)
         {
             if (c.getDecor().estFranchissable() == false)
             {
-                return;
+                return false;
             }
         }
 
         inventaire.retirer(objet);
         c.setObjet(objet);
+        return true;
     }
 
     // Lancer une nourriture sur une case voisine
-    public void lancer(Nourriture n, Case c)
+    public boolean lancer(Nourriture n, Case c)
     {
         if (n == null || c == null)
         {
-            return;
+            return false;
         }
 
         if (inventaire.contient(n) == false)
         {
-            return;
+            return false;
         }
 
         if (estAdjacente(c) == false)
         {
-            return;
+            return false;
         }
 
         if (c.getObjet() != null || c.getAnimal() != null)
         {
-            return;
+            return false;
         }
 
         if (c.getDecor() != null)
         {
             if (c.getDecor().estFranchissable() == false)
             {
-                return;
+                return false;
             }
         }
 
         inventaire.retirer(n);
         c.setObjet(n);
+        return true;
     }
 
     // Frapper un animal
-    public void frapper(Animal a)
+    public boolean frapper(Animal a)
     {
         if (a != null)
         {
             a.recevoirCoup();
+            return true;
         }
+        return false;
     }
 
     // Reposer l'animal porte sur une case libre
-    public void reposerAnimal(Case c)
+    public boolean reposerAnimal(Case c)
     {
         if (this.animalPorte == null || c == null)
         {
-            return;
+            return false;
         }
 
         if (c.estLibre())
         {
             c.setAnimal(this.animalPorte);
             this.animalPorte = null;
+            return true;
         }
+        return false;
     }
 
     private boolean estAdjacente(Case c)
@@ -212,4 +232,11 @@ public class Personnage
 
         return false;
     }
+
+
+    public String getCouleur() { return "\u001B[35m"; } //violet
+
+    public String getCouleurfond() { return "\u001B[47m"; } //blanc
+
+    
 }

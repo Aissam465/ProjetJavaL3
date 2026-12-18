@@ -12,6 +12,9 @@ public class Rassasie implements EtatFaim {
     }
 
     @Override
+    public String getCouleur() { return  "\u001B[34m"; } //bleu
+
+    @Override
     public void agir(Animal animal, Carte carte){
         Case caseAnimal = carte.getCaseAnimal(animal);
         List<Case> casesVoisines = carte.voisines(caseAnimal);

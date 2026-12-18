@@ -5,6 +5,9 @@ import java.util.Random;
 
 public class Affame implements EtatFaim {
 
+    @Override
+    public String getCouleur() { return "\u001B[30m"; } //noir
+
     //Besoin de definir les methodes getCaseAnimal(Animal animal) dans la classe Carte et voisines(Case case) dans la classe Carte
     //Besoin de getObjet()-->Objet dans la classe Case et getType()-->TypeAliment dans Nourriture
     //Besoin de estProchePersonnage(Case c) et deplacer(Animal animal, Case destination) dans Carte

@@ -23,10 +23,9 @@ public class FabriqueForet implements FabriqueTheme {
         }
 
 
-    char getSymboleGrandObstacle(){return 'A';}
-    char getSymbolePetitObstacle(){return 'B';}
-    char getSymboleChampigon(){return 'C';}
-    char getSymboleAliment(){return 'G';}
-    char getSymboleAnimal(){return 'E';}
-
+    public char getSymboleGrandObstacle(){return 'A';}
+    public char getSymbolePetitObstacle(){return 'B';}
+    public char getSymboleChampigon(){return 'C';}
+    public char getSymboleAliment(){return 'G';}
+    public char getSymboleAnimal(){return 'E';}
 }

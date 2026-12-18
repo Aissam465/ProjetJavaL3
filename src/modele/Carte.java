@@ -139,6 +139,15 @@ public class Carte {
         }
     }
 
+    public Case getCasePersonnage() {
+        for (Case[] ligne : grille) {
+            for (Case c : ligne) {
+                if (c.getPersonnage() != null) return c;
+            }
+        }
+        return null;
+    }
+
 
 
 
