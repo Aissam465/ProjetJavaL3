@@ -1,0 +1,21 @@
+Utilisation des Design Pattern:
+
+1. Pattern État 
+
+À chaque tour, Animal délègue son action à son état de faim via l’interface EtatFaim. Dans l’état Affame, l’animal cherche d’abord son aliment favori, puis un champignon parmi les cases voisines. Après un repas, il passe à l’état Rassasie. Il se déplace si une case est libre et ignore la nourriture. L’écureuil redevient affamé après cinq tours, le singe après trois.
+
+On utilise le pattern Etat car les deux espèces partagent les mêmes comportements liés à la faim. Donc les regrouper par état évite de multiplier les conditions dans Animal.jouerTour.
+
+
+2. Pattern Stratégie 
+
+A chaque repas, Animal applique sa règle d’amitié, définie par l’interface RegleAmitie. L’écureuil utilise UnRepas et devient ami après un repas à côté du personnage. Avec DeuxRepas, le singe doit prendre deux repas consécutifs à côté du personnage. Un repas pris plus loin ou un coup remet son compteur à zéro.
+
+Chaque espèce fournit sa règle lors de la création de l’animal. On peut modifier les conditions d’apprivoisement du singe sans toucher à la méthode commune Animal.manger ni à la règle de l’écureuil.
+
+
+3. Fabrique abstraite
+
+InitialiseurCarte sélectionne une FabriqueTheme selon le thème de la carte. FabriqueForet crée notamment des écureuils, des arbres et des glands. FabriqueJungle crée des singes, des cocotiers et des bananes. Les deux fabriques proposent aussi des champignons.
+
+Chaque fabrique regroupe les éléments d’un même thème. On peut ainsi réutiliser la logique de création et de chargement des cartes en forêt comme en jungle.
