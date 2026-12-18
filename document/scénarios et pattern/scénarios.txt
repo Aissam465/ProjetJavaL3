@@ -89,7 +89,7 @@ Extensions :
 2. Retour au point 6 du scénario de base de UC1.
 
 
-UC7 – Faire évoluer le comportement des animaux
+UC6 – Faire évoluer le comportement des animaux
 
 
 Scénario de base :

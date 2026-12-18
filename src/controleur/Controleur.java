@@ -119,11 +119,10 @@ public class Controleur {
         };
         if (!reussi) ihm.afficherMessage("Action impossible.");
         return reussi;
-    }
+    }   
 
     private boolean deposer(Personnage perso, Case cible) {
         if (perso.getInventaire().getObjets().isEmpty()) return false;
-        
         return perso.deposer(ihm.choisirObjet(perso.getInventaire().getObjets()), cible);
     }
 
