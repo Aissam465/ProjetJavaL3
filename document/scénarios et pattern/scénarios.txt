@@ -116,4 +116,45 @@ Extensions :
 2. Si l'animal est un singe, le jeu comptabilise cette nourriture à proximité. Après deux nourritures consécutives dans ces conditions, le singe devient ami.
 3. Retour au point 3 du scénario de base.
 
+UC7 – Déposer animal 
+
+Scénario de base :
+1. Le joueur choisit l'action « Déposer animal ».
+2. Le jeu demande une direction.
+3. Le joueur sélectionne une direction.
+4. Le jeu vérifie que la case de destination permet le dépôt.
+5. Le jeu depose l'animal
+6. Le jeu propose plusieurs actions
+
+Extensions :
+
+- 1a.pas d'animal apprivoisé .
+1. Le jeu affiche un message indiquant qu'aucun élément ne peut être déposé.
+2. Retour au point 6 du scénario de base de UC1 .
+- 4a. La case de destination ne permet pas le dépôt.
+1. Le jeu refuse le dépôt.
+2. Retour au point 4 du scénario de base.
+
+
+UC8 – lancer de la nourriture
+
+Scénario de base :
+1. Le joueur choisit l'action « lancer ».
+2. Le jeu affiche les éléments transportés par le personnage qui sont nourriturre.
+3. Le joueur sélectionne l'élément à lancer.
+4. Le jeu demande une direction.
+5. Le joueur sélectionne une direction.
+6. Le jeu vérifie que la case de destination permet le dépôt.
+7. Le jeu retire l'élément de l'inventaire et le lace sur la carte.
+8. Le jeu propose plusieurs actions
+
+Extensions :
+
+- 2a. L'inventaire est vide.
+1. Le jeu affiche un message indiquant qu'aucun élément ne peut être déposé.
+2. Retour au point 6 du scénario de base de UC1 .
+- 6a. La case de destination ne permet pas le dépôt.
+1. Le jeu refuse le dépôt.
+2. Retour au point 4 du scénario de base.
+
 
