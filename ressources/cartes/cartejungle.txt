@@ -1,0 +1,38 @@
+J
+35
+100
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+A                                   RRR                                       RR                   A
+A       ARC                                                         R  R            R              A
+A                                                                         R   R      R             A
+R                      CCCCCCCCCC B                                   RR           RR   R         R
+A               C    C   CCCCCCB   CCCC                                                            A
+           CCC     C  C CRRR CC CC   CB   C                                       A                A
+ARR                  CCCCCCCC                    RRRRRR             RRRRR A R   RR                 A
+A                           B           AA AA  RR RRR             AAA     R        AAAAAAAAAAAAAAAAA
+AA    RRR                                     CR R  R  AA        ARRR                    @          
+R                        S  S           R RR RRRRRR RR                   S         AAAAAAAAAAAAAAAAA
+A        RRR       S    S                       AAAAA                              R   RRR         A
+A                                               RRRRRRR R R                        R       RRR     R
+R                                                                                  RRRRR           A
+A                                                                                                  A
+         A                                                       C            R R        RRR       A
+A          A  A               R     R  R                   B C   C            R  RRR              A
+               C               R  R     RR                    C B CC    C            A     R      R
+R   S   A C A                    RRRR   R                        CB   C                  AA R      A
+R        A   B                R    R  R             S            C  C                  RRR       A
+A            RR   B                                                  B  C             R       AA A
+      C  CRA    CR             R RR            RRRR    S    RRR                            A      A
+A        B     B                R                    RR     S                      R  AA           A
+                            R                       RRRRR     RR                      R   R AA     R
+R                                                         RR                            A          R
+                         A     A                      RRRR                           R   R  AA    A
+A      RRRR              A     A    R                                                   A  AAA     A
+         AAA            A S   A         RR                      A    A                       A    A
+A       AA           R   AAA   S AA    R                      A A AA    A                          A
+      RRR  RR    RRRR      AAAA   A     RR    RR            A    RA R  AAR                       A
+R        AAA           RR     A   A                        A A  R  R R   R                         R
+R                  RRRR     AAA   AAAA  RR                     RRR R     R                         A
+A                     RR    A CCCCC  A       RRR                       A                          A
+                            AAAAAAAAAA   R                               A                         R
+A              R    R     R           R                                                            A
